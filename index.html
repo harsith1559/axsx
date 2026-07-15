@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portal Prototype</title>
+</head>
+<body>
+  <h1>Student Portal Prototype</h1>
+  <p>Open console to see grade state management tests.</p>
+  <script>
+    const state = { grades: [] };
+    function numericToLetter(m){ if(m>=90)return"A"; if(m>=80)return"B+"; if(m>=70)return"B"; if(m>=60)return"C+"; if(m>=50)return"C"; return"F";}
+    function addGrade(courseId,term,marks){
+      const g={id:"G"+Date.now(),courseId,term,marks,grade:numericToLetter(marks)};
+      state.grades.push(g); console.log("Added",g);
+    }
+    function updateGrade(id,marks){
+      const g=state.grades.find(x=>x.id===id);
+      if(!g) return;
+      g.marks=marks; g.grade=numericToLetter(marks);
+      console.log("Updated",g);
+    }
+    function removeGrade(id){
+      const i=state.grades.findIndex(x=>x.id===id);
+      if(i===-1) return;
+      const r=state.grades.splice(i,1);
+      console.log("Removed",r[0]);
+    }
+    function getGrades(){return state.grades;}
+
+    addGrade("C101","Fall 2025",92);
+    addGrade("C102","Fall 2025",78);
+    const id=state.grades[0].id;
+    updateGrade(id,85);
+    removeGrade(state.grades[1]?.id);
+    console.log("All",getGrades());
+  </script>
+</body>
+</html>
